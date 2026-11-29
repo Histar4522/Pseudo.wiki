@@ -20,7 +20,7 @@ Every security-relevant action is written with an ISO-8601 offset timestamp and 
 | `PLAYER_BANNED` | Player added via `/pseudo ban`. |
 | `PLAYER_PARDONED` | Ban removed via `/pseudo pardon`. |
 | `CONFIG_RELOADED` | `/pseudo config reload` succeeds or fails. |
-| `CONFIG_UPDATED` | In-game configuration mutation via `/pseudo filter`, `/pseudo rule`, or `/pseudo config`. |
+| `CONFIG_UPDATED` | In-game configuration mutation via `/pseudo filters`, `/pseudo rules`, or `/pseudo config`. |
 
 ---
 

@@ -12,7 +12,7 @@ It works on both **dedicated servers** and **integrated / LAN servers**.
   - Requests use RFC 9562 **UUID v7** identifiers (time-ordered) and support lookup by full UUID, unique prefix (`>= 4` chars), or player name.
   - Both admins and players can inspect pending requests via `/pseudo inspect` (players can only inspect their own active request).
 - **Automated Rules Engine:** Priority-ordered rules (`AUTO_APPROVE`, `AUTO_REJECT`, `REQUEST`) with `literal`, `regex`, `player`, `ftbranks`, `world`, and boolean composite (`all`, `any`, `not`) filters.
-- **In-Game Config & Filter Management:** Manage command blacklists/whitelists (`/pseudo filter`), automated rules & filters (`/pseudo rule`), user access lists, and rate limits (`/pseudo config`) live without restarting.
+- **In-Game Config & Filter Management:** Manage command blacklists/whitelists (`/pseudo filters`), automated rules & filters (`/pseudo rules`), user access lists, and rate limits (`/pseudo config`) live without restarting.
 - **Security & Rate Limiting:** Per-player cooldown + sliding-window rate limiter, `/pseudo ban` / `/pseudo pardon`, recursion guard (`sudo` cannot invoke `sudo`), and a dedicated flushed audit log (`logs/pseudo-audit.log`).
 - **Soft FTB Ranks Support:** Optional integration when `ftbranks` is installed; zero hard dependency when absent.
 

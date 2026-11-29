@@ -28,7 +28,7 @@ Before creating a pending approval request, Pseudo evaluates `rules` in `config/
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `id` | `string` | `"rule-<n>"` | Unique identifier shown in audit logs and `/pseudo test`. |
-| `enabled` | `boolean` | `true` | Only enabled rules are evaluated. (In-game `/pseudo rule create` starts rules with `false`.) |
+| `enabled` | `boolean` | `true` | Only enabled rules are evaluated. (In-game `/pseudo rules create` starts rules with `false`.) |
 | `priority` | `int` | `0` | Evaluation priority (higher runs first). |
 | `action` | `string` | `"REQUEST"` | `AUTO_APPROVE`, `AUTO_REJECT`, or `REQUEST`. |
 | `silent` | `boolean` | `false` | When `true`, skips broadcasting notifications to online Sudo Admins (audit log still records). |

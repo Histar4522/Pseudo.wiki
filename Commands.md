@@ -40,21 +40,21 @@ If `registerStandaloneAliases` is `true` in `config/pseudo.json`, the following 
 
 ---
 
-## Command Blacklist / Whitelist (`/pseudo filter`)
+## Command Blacklist / Whitelist (`/pseudo filters`)
 
 Controls `commandFilter` in `config/pseudo.json`. Changes persist immediately and refresh all online players' `/sudo` command trees. (`sudo` is always blocked.)
 
 | Command | Description |
 |---|---|
-| `/pseudo filter` / `/pseudo filter info` | Show current mode (`BLACKLIST` or `WHITELIST`) and listed root commands. |
-| `/pseudo filter mode <BLACKLIST\|WHITELIST>` | Switch command filtering mode. |
-| `/pseudo filter add <command>` | Normalize to root command (strips leading `/`) and add to list. |
-| `/pseudo filter remove <command>` | Remove a root command from list. |
-| `/pseudo filter clear` | Clear all listed entries. |
+| `/pseudo filters` / `/pseudo filters info` | Show current mode (`BLACKLIST` or `WHITELIST`) and listed root commands. |
+| `/pseudo filters mode <BLACKLIST\|WHITELIST>` | Switch command filtering mode. |
+| `/pseudo filters add <command>` | Normalize to root command (strips leading `/`) and add to list. |
+| `/pseudo filters remove <command>` | Remove a root command from list. |
+| `/pseudo filters clear` | Clear all listed entries. |
 
 ---
 
-## Automated Rules & Rule Filters (`/pseudo rule`)
+## Automated Rules & Rule Filters (`/pseudo rules`)
 
 New rules start **disabled** (`enabled = false`) so you can add filters before activating them. Filter indices are **1-based** (`1, 2, 3...`).
 
@@ -62,43 +62,43 @@ New rules start **disabled** (`enabled = false`) so you can add filters before a
 
 | Command | Description |
 |---|---|
-| `/pseudo rule` / `/pseudo rule list` | List all rules ordered by evaluation priority (highest first). |
-| `/pseudo rule info <ruleId>` | Show rule properties and 1-based indexed filters (hover/click-to-copy JSON). |
-| `/pseudo rule create <ruleId> <AUTO_APPROVE\|AUTO_REJECT\|REQUEST> [priority]` | Create a disabled draft rule (default priority `0`). |
-| `/pseudo rule delete <ruleId>` | Delete a rule by ID. |
-| `/pseudo rule enable <ruleId>` | Enable a rule (warns if it has 0 filters, since 0 filters match every command). |
-| `/pseudo rule disable <ruleId>` | Disable a rule. |
-| `/pseudo rule set <ruleId> priority <int>` | Set rule priority (higher evaluates first). |
-| `/pseudo rule set <ruleId> action <AUTO_APPROVE\|AUTO_REJECT\|REQUEST>` | Set rule action. |
-| `/pseudo rule set <ruleId> silent <true\|false>` | Toggle whether `AUTO_APPROVE` / `AUTO_REJECT` / `REQUEST` suppresses admin broadcasts. |
-| `/pseudo rule set <ruleId> matchMode <ALL\|ANY>` | Require all filters (`ALL`) or any filter (`ANY`). |
-| `/pseudo rule set <ruleId> message <text>` | Set custom feedback message sent to the requester. |
-| `/pseudo rule clearmessage <ruleId>` | Clear custom message. |
+| `/pseudo rules` / `/pseudo rules list` | List all rules ordered by evaluation priority (highest first). |
+| `/pseudo rules info <ruleId>` | Show rule properties and 1-based indexed filters (hover/click-to-copy JSON). |
+| `/pseudo rules create <ruleId> <AUTO_APPROVE\|AUTO_REJECT\|REQUEST> [priority]` | Create a disabled draft rule (default priority `0`). |
+| `/pseudo rules delete <ruleId>` | Delete a rule by ID. |
+| `/pseudo rules enable <ruleId>` | Enable a rule (warns if it has 0 filters, since 0 filters match every command). |
+| `/pseudo rules disable <ruleId>` | Disable a rule. |
+| `/pseudo rules set <ruleId> priority <int>` | Set rule priority (higher evaluates first). |
+| `/pseudo rules set <ruleId> action <AUTO_APPROVE\|AUTO_REJECT\|REQUEST>` | Set rule action. |
+| `/pseudo rules set <ruleId> silent <true\|false>` | Toggle whether `AUTO_APPROVE` / `AUTO_REJECT` / `REQUEST` suppresses admin broadcasts. |
+| `/pseudo rules set <ruleId> matchMode <ALL\|ANY>` | Require all filters (`ALL`) or any filter (`ANY`). |
+| `/pseudo rules set <ruleId> message <text>` | Set custom feedback message sent to the requester. |
+| `/pseudo rules clearmessage <ruleId>` | Clear custom message. |
 
-### Rule Filters (`/pseudo rule filter`)
+### Rule Filters (`/pseudo rules filters`)
 
 | Command | Description |
 |---|---|
-| `/pseudo rule filter list <ruleId>` | List 1-based indexed filters for `<ruleId>`. |
-| `/pseudo rule filter remove <ruleId> <index>` | Remove filter at 1-based `<index>`. |
-| `/pseudo rule filter clear <ruleId>` | Clear all filters on `<ruleId>`. |
-| `/pseudo rule filter set <ruleId> <index> json <jsonObject>` | Replace filter at `<index>` with validated raw JSON. |
-| `/pseudo rule filter add <ruleId> literal <PREFIX\|EXACT\|CONTAINS> <command>` | Add a literal command filter. |
-| `/pseudo rule filter add <ruleId> regex <pattern>` | Add a regex command filter (compiled & validated immediately). |
-| `/pseudo rule filter add <ruleId> player name <name>` | Match player username. |
-| `/pseudo rule filter add <ruleId> player uuid <uuid>` | Match player UUID. |
-| `/pseudo rule filter add <ruleId> player tag <tag>` | Match scoreboard entity tag (requires player online). |
-| `/pseudo rule filter add <ruleId> player team <team>` | Match scoreboard team name (requires player online). |
-| `/pseudo rule filter add <ruleId> player gamemode <survival\|creative\|adventure\|spectator>` | Match game mode (requires player online). |
-| `/pseudo rule filter add <ruleId> player minPermission <0..4>` | Match minimum vanilla permission level (requires player online). |
-| `/pseudo rule filter add <ruleId> player minXp <level>` | Match minimum XP level (requires player online). |
-| `/pseudo rule filter add <ruleId> ftbranks rank <rankId>` | Match FTB Ranks rank ID (requires player online). |
-| `/pseudo rule filter add <ruleId> ftbranks minPower <int>` | Match minimum FTB Ranks power (requires player online). |
-| `/pseudo rule filter add <ruleId> world dimension <dimensionId>` | Match dimension ID (e.g. `minecraft:overworld`). |
-| `/pseudo rule filter add <ruleId> world weather <CLEAR\|RAIN\|THUNDER>` | Match current weather. |
-| `/pseudo rule filter add <ruleId> world timeOfDay <DAY\|NIGHT>` | Match `DAY` (`0..12999`) or `NIGHT` (`13000..23999`). |
-| `/pseudo rule filter add <ruleId> world difficulty <peaceful\|easy\|normal\|hard>` | Match world difficulty. |
-| `/pseudo rule filter add <ruleId> json <jsonObject>` | Add any raw JSON filter (`all`, `any`, `not`, `negate`, `custom`, multi-field objects). |
+| `/pseudo rules filters list <ruleId>` | List 1-based indexed filters for `<ruleId>`. |
+| `/pseudo rules filters remove <ruleId> <index>` | Remove filter at 1-based `<index>`. |
+| `/pseudo rules filters clear <ruleId>` | Clear all filters on `<ruleId>`. |
+| `/pseudo rules filters set <ruleId> <index> json <jsonObject>` | Replace filter at `<index>` with validated raw JSON. |
+| `/pseudo rules filters add <ruleId> literal <PREFIX\|EXACT\|CONTAINS> <command>` | Add a literal command filter. |
+| `/pseudo rules filters add <ruleId> regex <pattern>` | Add a regex command filter (compiled & validated immediately). |
+| `/pseudo rules filters add <ruleId> player name <name>` | Match player username. |
+| `/pseudo rules filters add <ruleId> player uuid <uuid>` | Match player UUID. |
+| `/pseudo rules filters add <ruleId> player tag <tag>` | Match scoreboard entity tag (requires player online). |
+| `/pseudo rules filters add <ruleId> player team <team>` | Match scoreboard team name (requires player online). |
+| `/pseudo rules filters add <ruleId> player gamemode <survival\|creative\|adventure\|spectator>` | Match game mode (requires player online). |
+| `/pseudo rules filters add <ruleId> player minPermission <0..4>` | Match minimum vanilla permission level (requires player online). |
+| `/pseudo rules filters add <ruleId> player minXp <level>` | Match minimum XP level (requires player online). |
+| `/pseudo rules filters add <ruleId> ftbranks rank <rankId>` | Match FTB Ranks rank ID (requires player online). |
+| `/pseudo rules filters add <ruleId> ftbranks minPower <int>` | Match minimum FTB Ranks power (requires player online). |
+| `/pseudo rules filters add <ruleId> world dimension <dimensionId>` | Match dimension ID (e.g. `minecraft:overworld`). |
+| `/pseudo rules filters add <ruleId> world weather <CLEAR\|RAIN\|THUNDER>` | Match current weather. |
+| `/pseudo rules filters add <ruleId> world timeOfDay <DAY\|NIGHT>` | Match `DAY` (`0..12999`) or `NIGHT` (`13000..23999`). |
+| `/pseudo rules filters add <ruleId> world difficulty <peaceful\|easy\|normal\|hard>` | Match world difficulty. |
+| `/pseudo rules filters add <ruleId> json <jsonObject>` | Add any raw JSON filter (`all`, `any`, `not`, `negate`, `custom`, multi-field objects). |
 
 ---
 

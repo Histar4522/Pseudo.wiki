@@ -68,7 +68,7 @@ Controls which root commands may be invoked via `/sudo`. Recursion (`sudo`) is a
 - `mode`: `BLACKLIST` or `WHITELIST`
 - `commands`: array of root command names (e.g. `["stop", "ban", "op"]`)
 
-Managed in-game via `/pseudo filter ...`.
+Managed in-game via `/pseudo filters ...`.
 
 ### `rateLimit`
 
